@@ -244,7 +244,7 @@ export const getOpenApiDefinition = (): Record<string, unknown> => ({
         tags: ['Recipes'],
         summary: 'Parse an external page into a recipe draft (not saved)',
         description:
-          'Fetches the given URL server-side and extracts recipe fields to prefill the Create Recipe form. Nothing is written to the database — the client saves via `POST /api/recipes`. Currently supports public Instagram posts/reels (`/p/`, `/reel/`, `/reels/`, `/tv/`, optionally prefixed with a username), Telegraph articles (`telegra.ph/<path>` or the `graph.org` mirror, read via the official Telegraph API), and YouTube videos (read via the official YouTube Data API; `youtube.com/watch?v=`, `m.youtube.com`, `youtu.be/`, `/live/`, `/embed/`; Shorts URLs are not supported). Any other https URL is treated as a recipe website and read from its schema.org `Recipe` structured data (JSON-LD, falling back to microdata); private/internal addresses are refused.',
+          'Fetches the given URL server-side and extracts recipe fields to prefill the Create Recipe form. Nothing is written to the database — the client saves via `POST /api/recipes`. Currently supports public Instagram posts/reels (`/p/`, `/reel/`, `/reels/`, `/tv/`, optionally prefixed with a username), Telegraph articles (`telegra.ph/<path>` or the `graph.org` mirror, read via the official Telegraph API), and YouTube videos (read via the official YouTube Data API; `youtube.com/watch?v=`, `m.youtube.com`, `youtu.be/`, `/live/`, `/embed/`; Shorts URLs are not supported), and public Facebook videos/reels (`/reel/<id>`, `/<page>/videos/<id>`, `/watch?v=<id>`; share links like `/share/r/` and `fb.watch` are not supported). Any other https URL is treated as a recipe website and read from its schema.org `Recipe` structured data (JSON-LD, falling back to microdata); private/internal addresses are refused.',
         security: [{ cookieAuth: [] }],
         requestBody: {
           required: true,
@@ -693,13 +693,13 @@ export const getOpenApiDefinition = (): Record<string, unknown> => ({
           recipeTitle: {
             type: 'string',
             description:
-              'Instagram: first non-empty caption line. Telegraph: article title. YouTube: video title. Recipe websites: Recipe `name`. Max 100 chars.',
+              'Instagram: first non-empty caption line. Telegraph: article title. YouTube: video title. Facebook: first non-empty caption line. Recipe websites: Recipe `name`. Max 100 chars.',
             example: '🍜🍥 Шою Рамен (Shoyu Ramen)',
           },
           steps: {
             type: 'array',
             description:
-              'Plain strings (not `RecipeStepInput` objects). Instagram: one entry with the full caption. Telegraph: one entry with the full article text (one line per paragraph). YouTube: one entry with the full video description. Recipe websites: one entry per step.',
+              'Plain strings (not `RecipeStepInput` objects). Instagram: one entry with the full caption. Telegraph: one entry with the full article text (one line per paragraph). YouTube: one entry with the full video description. Facebook: one entry with the full caption. Recipe websites: one entry per step.',
             items: { type: 'string' },
           },
           ingredients: {
@@ -711,7 +711,8 @@ export const getOpenApiDefinition = (): Record<string, unknown> => ({
           imageUrl: {
             type: 'string',
             format: 'uri',
-            description: 'Telegraph: the article cover image. YouTube: the largest video thumbnail',
+            description:
+              'Telegraph: the article cover image. YouTube: the largest video thumbnail. Facebook: the video thumbnail (a signed fbcdn URL that expires)',
           },
           sourceUrl: {
             type: 'string',

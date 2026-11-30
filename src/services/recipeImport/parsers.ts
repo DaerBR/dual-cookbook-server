@@ -1,3 +1,4 @@
+import { getFacebookVideoId, parseFacebookVideo } from './facebookParser';
 import { getInstagramShortcode, parseInstagramPost } from './instagramParser';
 import { canParseSchemaRecipe, parseSchemaRecipePage } from './schemaRecipeParser';
 import { getTelegraphPath, parseTelegraphPage } from './telegraphParser';
@@ -19,6 +20,11 @@ const parsers: ExternalRecipeParser[] = [
     name: 'YouTube',
     canHandle: (url) => getYoutubeVideoId(url) !== null,
     parse: parseYoutubeVideo,
+  },
+  {
+    name: 'Facebook',
+    canHandle: (url) => getFacebookVideoId(url) !== null,
+    parse: parseFacebookVideo,
   },
   /** Catch-all for any https URL — must stay last so the dedicated parsers above win. */
   {
