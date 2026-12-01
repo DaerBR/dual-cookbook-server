@@ -342,9 +342,11 @@ export const listRecipesTable = async (req: Request, res: Response): Promise<voi
     filter.recipeTitle = { $regex: escapeRegex(search), $options: 'i' };
   }
 
+  // A malformed category id can't match any category, so it's "not found" (404) rather than a bad request (400):
+  // the client redirects 404s to its not-found page, e.g. for a mistyped /category/<id> URL.
   for (const cid of categoryIdsFromQuery) {
     if (!isValidObjectId(cid)) {
-      jsonError(res, 400, 'categories query must be comma-separated valid ObjectIds');
+      jsonError(res, 404, 'Category not found');
 
       return;
     }

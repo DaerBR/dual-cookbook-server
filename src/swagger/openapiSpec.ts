@@ -201,8 +201,9 @@ export const getOpenApiDefinition = (): Record<string, unknown> => ({
               },
             },
           },
-          '400': { description: 'Invalid query (e.g. order, categories, recipeAuthor)' },
+          '400': { description: 'Invalid query (e.g. order, recipeAuthor)' },
           '401': { description: 'Not authenticated' },
+          '404': { description: 'Category not found (malformed id in categories)' },
         },
       },
       post: {
