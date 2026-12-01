@@ -190,7 +190,7 @@ export const parseRecipeCategories = (raw: unknown): ParseRecipeCategoriesResult
   for (let i = 0; i < raw.length; i += 1) {
     const el = raw[i];
 
-    if (typeof el !== 'string' || !isValidObjectId(el)) {
+    if (!isValidObjectId(el)) {
       return { ok: false, error: `${field}[${i}] must be a valid id` };
     }
     unique.add(el);
