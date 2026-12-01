@@ -5,7 +5,7 @@ const KEYCAP_TEN = '\u{1F51F}';
  * Keycap numbers at the start of a line are step numbering: "1️⃣ Нарізати", "10️⃣" / "1️⃣0️⃣" / "🔟" → "1. Нарізати", "10."
  * (🔟 is first rewritten as a "10" keycap so it's handled the same way)
  */
-const LINE_START_KEYCAPS_REGEX = /^([^\S\n]*)((?:\d*\d\uFE0F?\u20E3)+)/gmu;
+const LINE_START_KEYCAPS_REGEX = /^([^\S\n]*)((?:\d+\uFE0F?\u20E3)+)/gmu;
 /** Any other keycap ("ТОП 5️⃣") keeps just its digit; # and * keycaps go entirely */
 const KEYCAP_REGEX = /(?:(\d)|[#*])?\uFE0F?\u20E3/gu;
 /**

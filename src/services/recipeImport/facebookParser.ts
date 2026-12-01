@@ -21,8 +21,12 @@ const MAX_TITLE_LENGTH = 100;
  */
 const COUNTERS_PREFIX = /^(?:[\d.,]+[KMB]?\s+(?:views?|plays?|reactions?|likes?|comments?|shares?)\s*[·|]\s*)+/i;
 
-/** The page name after the caption in `og:title`: ` | Create Cook Share` (the last segment of the last line). */
-const PAGE_NAME_SUFFIX = /\s+\|\s+[^|\n]*$/;
+/**
+ * The page name after the caption in `og:title`: ` | Create Cook Share` (the last segment of the last line).
+ * The whitespace before `|` is only checked by the lookbehind (a leading `\s+` makes the regex retry from every
+ * space, quadratic on long whitespace runs); `extractCaption` trims what is left behind.
+ */
+const PAGE_NAME_SUFFIX = /(?<=\s)\|\s+(?:[^\s|][^|\n]*)?$/;
 
 /**
  * Extracts the numeric video id from the common Facebook video URL forms:

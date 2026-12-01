@@ -143,3 +143,6 @@ vite.config.ts.timestamp-*
 
 # Local mongodump archives (npm run mongo:dump)
 mongo-backups/
+
+# SQ work results
+.scannerwork/

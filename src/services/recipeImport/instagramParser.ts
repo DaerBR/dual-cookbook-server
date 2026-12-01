@@ -29,8 +29,12 @@ const MAX_TITLE_LENGTH = 100;
 /** Legacy format: `8,345 likes, 71 comments - username on October 2, 2026: "CAPTION".` */
 const LEGACY_PREFIX = /^[\d.,]+[KM]?\s+likes?,\s+[\d.,]+[KM]?\s+comments?\s+-[^"\n]*?:\s*"/;
 
-/** Current format (since ~Nov 2026): `CAPTION - @username on October 2, 2026` (no quotes, no counters). */
-const CURRENT_SUFFIX = /(?:^|\s+-\s+)@[\w.]+\s+on\s+[^\n]*$/;
+/**
+ * Current format (since ~Nov 2026): `CAPTION - @username on October 2, 2026` (no quotes, no counters).
+ * The whitespace before `-` is only checked by the lookbehind (a leading `\s+` makes the regex retry from every
+ * space, quadratic on long whitespace runs); `extractCaption` trims what is left behind.
+ */
+const CURRENT_SUFFIX = /(?:^|(?<=\s)-\s+)@[\w.]+\s+on\s+(?:\S[^\n]*)?$/;
 
 /**
  * Pulls the caption out of Instagram's description meta (see the two formats above).
